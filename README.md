@@ -1,56 +1,74 @@
-Solana Memecoin Risk Analyzer
+# Solana Memecoin Risk Analyzer
 
-An explainable Python tool for screening Solana memecoin risk signals.
+A small, transparent Python command-line tool that flags market and token-authority signals worth investigating before interacting with a Solana token.
 
-Features
+> **Important:** This is an educational screening aid, not a scam detector, audit, or investment recommendation. A low score does not mean a token is safe. Always verify data on-chain and use independent sources.
 
-- Detects low reported liquidity.
-- Flags very new tokens.
-- Checks top-10 holder concentration.
-- Flags unusually high volume-to-liquidity ratios.
-- Checks reported mint and freeze authority status.
-- Generates an explainable risk score.
-- Supports JSON output.
+## Current features
 
-Requirements
+- Flags low reported liquidity.
+- Flags very new tokens with limited history.
+- Flags high top-10 holder concentration.
+- Flags unusually high reported volume relative to liquidity.
+- Flags enabled mint and freeze authorities when the supplied data says they are enabled.
+- Produces an explainable score and human-readable findings or JSON output.
+- Includes sample data and unit tests.
 
-- Python 3.9 or newer.
-- No third-party packages required.
+## Requirements
 
-Getting Started
+- Python 3.9 or newer
+- No third-party packages required
 
-Download or clone this repository.
+## Run it
 
-Run the analyzer:
+Clone or download this repository, then run:
 
-python risk_analyzer.py sample_tokens.csv
+```bash
+python risk_analyzer.py examples/sample_tokens.csv
+```
 
-For JSON output:
+For machine-readable output:
 
-python risk_analyzer.py sample_tokens.csv --json
+```bash
+python risk_analyzer.py examples/sample_tokens.csv --json
+```
 
-Run Tests
+Run tests:
 
-python -m unittest -v test_risk_analyzer
+```bash
+python -m unittest discover -s tests -v
+```
 
-Important Limitations
+## CSV input fields
 
-This project currently analyzes user-provided CSV snapshots. It does not fetch live Solana blockchain data.
+| Field | Meaning |
+|---|---|
+| `token` | Token name or ticker for display |
+| `liquidity_usd` | Reported pool liquidity in USD |
+| `volume_24h_usd` | Reported 24-hour volume in USD |
+| `age_hours` | Reported token/pair age in hours |
+| `top10_holder_pct` | Combined supply percentage held by top 10 holders |
+| `mint_authority_enabled` | `true` or `false` |
+| `freeze_authority_enabled` | `true` or `false` |
 
-The risk score is a heuristic screening signal, not a probability of fraud or an investment recommendation.
+The tool currently reads snapshots supplied by the user. It does not fetch live data, and it does not independently verify authority status or holder balances.
 
-Always verify token information independently before making financial decisions.
+## Scoring
 
-Roadmap
+The score is a simple sum of configurable heuristic points, capped at 100. It is not a probability of fraud. Thresholds are deliberately visible in `risk_analyzer.py` so contributors can debate, test, and improve them.
 
-- Add live Solana market data.
-- Verify token authorities on-chain.
-- Improve holder distribution analysis.
-- Add data freshness and source attribution.
-- Build a web dashboard.
+## Roadmap
 
-Contributions
+- [ ] Add a clearly documented live market-data adapter.
+- [ ] Add on-chain authority and holder-distribution verification.
+- [ ] Add data freshness and source attribution to every finding.
+- [ ] Add more tests for malformed and missing input.
+- [ ] Add a simple web dashboard after the data layer is reliable.
 
-Bug reports, documentation improvements, tests, and feature contributions are welcome.
+## Contributing
 
-Never share private keys, seed phrases, or wallet credentials.
+Bug reports, tests, documentation improvements, and well-sourced ideas for better heuristics are welcome. Please explain the data source and limitations for any proposed signal. Never submit private keys, seed phrases, or wallet credentials.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
