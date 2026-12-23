@@ -1,3 +1,0 @@
-token,liquidity_usd,volume_24h_usd,age_hours,top10_holder_pct,mint_authority_enabled,freeze_authority_enabled
-ExampleA,12000,180000,8,72,false,true
-ExampleB,95000,45000,800,18,false,false
